@@ -1,0 +1,155 @@
+.supplier-page {
+    
+    padding: 20px;
+}
+
+/* CHANGE: Use flex to align H1 (left) and Actions (right) */
+.supplier-header {
+    display: flex;
+    justify-content: space-between; /* Space out the title and actions */
+    align-items: center;
+    margin-bottom: 30px;
+    color: #17a2b8;
+    margin-left: 0; /* Removed margin-left: 10px to center content */
+}
+
+/* 🆕 NEW: Container for search and add button */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Spacing between search and add button */
+}
+
+/* 🆕 NEW: Search Styles from Product Page */
+.search-container {
+    display: flex;
+    align-items: center;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    overflow: hidden; 
+}
+
+.search-input {
+    padding: 10px 15px;
+    border: none;
+    font-size: 1rem;
+    outline: none;
+    width: 250px; 
+}
+
+.search-btn {
+    padding: 10px 15px;
+    background-color: #17a2b8;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.search-btn:hover {
+    background-color: #0d8b9f;
+}
+/* END NEW SEARCH STYLES */
+
+
+.add-sup button {
+    padding: 12px 20px; /* Adjusted padding to match search button height */
+    background-color: #17a2b8;
+    font-size: 16px;
+    color: white;
+    border: none;
+    border-radius: 5px; /* Added border-radius for styling consistency */
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-sup button:hover {
+    background-color: #0d8b9f;
+}
+
+.supplier-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 50px;
+}
+
+.supplier-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+    margin: 5px 0; /* Adjusted margin for cleaner list */
+    font-size: 20px;
+    background: linear-gradient(100deg,  #dbe0e4,#5590ca);
+    border-bottom: 1px solid #eee;
+    border-radius: 10px;
+    color: #2F4F4F;
+    font-weight: 550;
+    width: 100%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Added subtle shadow */
+}
+
+.supplier-details {
+    display: flex;
+    flex-direction: column; 
+    text-align: left;
+    flex-grow: 1; 
+    line-height: 1.5; 
+}
+
+.supplier-details > div {
+    font-size: 16px;
+    color: #555; /* Slightly muted color for details */
+    font-weight: 400;
+}
+
+.supplier-details .supplier-name {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 22px; /* Slightly larger name */
+    font-weight: bold;
+    color: #21839b;
+    margin-bottom: 5px;
+}
+
+
+.supplier-item:hover {
+    background-color: #eef7f9; /* Subtle hover effect */
+}
+
+.supplier-actions {
+    margin-left: 20px;
+    display: flex; /* Ensure buttons align horizontally */
+    gap: 10px;
+}
+
+.supplier-actions button {
+    margin-left: 0; /* Removed margin-left, using gap instead */
+    background-color: #17a2b8;
+    font-size: 16px;
+    padding: 10px 20px;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.supplier-actions button:last-child {
+    background-color: #dc3545;
+}
+
+.supplier-actions button:last-child:hover {
+    background-color: #a5202e;
+}
+
+.supplier-actions button:first-child:hover {
+    background-color: #0d8b9f;
+}
+
+.no-results-message {
+    text-align: center;
+    color: #888;
+    margin-top: 30px;
+    font-style: italic;
+}

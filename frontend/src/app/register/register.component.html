@@ -1,0 +1,71 @@
+<div class="auth-container">
+  <h2>Register</h2>
+  <p *ngIf="message" class="message">{{ message }}</p>
+
+  <form #regForm="ngForm" (ngSubmit)="handleSubmit()">
+    <input
+      type="text"
+      placeholder="Name ..."
+      [(ngModel)]="formData.name"
+      name="name"
+      required
+      minlength="3" 
+      #nameField="ngModel"
+    />
+    <div *ngIf="nameField.invalid && nameField.touched" class="error">
+      <small *ngIf="nameField.errors?.['required']">Name is required.</small>
+      <small *ngIf="nameField.errors?.['minlength']">Name must be at least 3 characters.</small>
+    </div>
+
+    <input
+      type="email"
+      placeholder="Email ..."
+      [(ngModel)]="formData.email"
+      name="email"
+      required
+      pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+      #emailField="ngModel"
+    />
+    <div *ngIf="emailField.invalid && emailField.touched" class="error">
+      <small *ngIf="emailField.errors?.['required']">Email is required.</small>
+      <small *ngIf="emailField.errors?.['pattern']">Invalid email format.</small>
+    </div>
+
+    <input
+      type="password"
+      placeholder="Password ..."
+      [(ngModel)]="formData.password"
+      name="password"
+      required
+      minlength="8"
+      #passwordField="ngModel"
+      
+      pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*()]).{8,}"
+    />
+    <div *ngIf="passwordField.invalid && passwordField.touched" class="error">
+      <small *ngIf="passwordField.errors?.['required']">Password is required.</small>
+      <small *ngIf="passwordField.errors?.['minlength']">Password must be at least 8 characters.</small>
+      <small *ngIf="passwordField.errors?.['pattern']">
+        Password must contain at least one uppercase, one lowercase, one number, and one special character.
+      </small>
+    </div>
+
+    <input
+      type="text"
+      placeholder="Phone Number ..."
+      [(ngModel)]="formData.phoneNumber"
+      name="phoneNumber"
+      required
+      pattern="^[0-9]{10}$" 
+      #phoneField="ngModel"
+    />
+    <div *ngIf="phoneField.invalid && phoneField.touched" class="error">
+      <small *ngIf="phoneField.errors?.['required']">Phone number is required.</small>
+      <small *ngIf="phoneField.errors?.['pattern']">Phone number must be exactly 10 digits.</small>
+    </div>
+
+    <button type="submit" [disabled]="regForm.invalid">Register</button>
+  </form>
+  
+  <p>Already have an account?<a routerLink="/login" routerLinkActive="router-link-active" >Login</a></p>
+</div>

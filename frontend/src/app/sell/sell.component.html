@@ -1,0 +1,66 @@
+<div class="purchase-form-page">
+  <p *ngIf="message" class="message">{{ message }}</p>
+  <h1>Sell Product</h1>
+
+  <form #purchaseForm="ngForm" (ngSubmit)="handleSubmit()">
+    <!-- Product Selection -->
+    <div class="form-group">
+      <label for="productId">Select Product</label>
+      <select
+        name="productId"
+        id="productId"
+        [(ngModel)]="productId"
+        required
+        #productIdModel="ngModel"
+      >
+        <option value="">Select a product</option>
+        <option *ngFor="let product of products" [value]="product.id">
+          {{ product.name }}
+        </option>
+      </select>
+      <div *ngIf="productIdModel.invalid && productIdModel.touched">
+        <small>Product selection is required.</small>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <label for="description">Customer Details</label>
+      <input
+        type="text"
+        id="description"
+        name="description"
+        [(ngModel)]="description"
+        required
+        placeholder="Enter details"
+        #descriptionModel="ngModel"
+      />
+      <div *ngIf="descriptionModel.invalid && descriptionModel.touched">
+        <small>Details is required.</small>
+      </div>
+    </div>
+
+    <!-- Quantity -->
+    <div class="form-group">
+      <label for="quantity">Quantity</label>
+      <input
+        type="number"
+        id="quantity"
+        name="quantity"
+        [(ngModel)]="quantity"
+        required
+        min="1"
+        placeholder="Enter quantity"
+        #quantityModel="ngModel"
+      />
+      <div *ngIf="quantityModel.invalid && quantityModel.touched">
+        <small *ngIf="quantityModel.errors?.['required']">Quantity is required.</small>
+        <small *ngIf="quantityModel.errors?.['min']">Quantity must be at least 1.</small>
+      </div>
+    </div>
+
+    <button type="submit" >
+      Sell Product
+    </button>
+  </form>
+</div>

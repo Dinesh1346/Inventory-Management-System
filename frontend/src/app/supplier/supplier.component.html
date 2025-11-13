@@ -1,0 +1,51 @@
+<div class="supplier-page">
+  <p *ngIf="message" class="message">{{ message }}</p>
+
+  <div class="supplier-header">
+    <h1>Suppliers</h1>
+    <div class="header-actions">
+      <div class="search-container">
+        <input
+          type="text"
+          placeholder="Search by name, email, or mobile"
+          class="search-input"
+          #searchQuery
+          (keyup.enter)="filterSuppliers(searchQuery.value)"
+        />
+        <button
+          class="search-btn"
+          (click)="filterSuppliers(searchQuery.value)"
+        >
+          🔍 Search
+        </button>
+      </div>
+
+      <div class="add-sup">
+        <button (click)="navigateToAddSupplierPage()">Add Supplier</button>
+      </div>
+    </div>
+  </div>
+
+  <ul class="supplier-list" *ngIf="suppliers.length > 0">
+    <li
+      *ngFor="let supplier of suppliers"
+      class="supplier-item"
+      [attr.key]="supplier.id"
+    >
+      <div class="supplier-details">
+        <div class="supplier-name">{{ supplier.name }}</div>
+        <div class="supplier-address">Address: {{ supplier.address }}</div>
+        <div class="supplier-email">Email: {{ supplier.email }}</div>
+        <div class="supplier-mobile">Mobile: {{ supplier.mobileNumber }}</div>
+      </div>
+      <div class="supplier-actions">
+        <button (click)="navigateToEditSupplierPage(supplier.id)">Edit</button>
+        <button (click)="handleDeleteSupplier(supplier.id)">Delete</button>
+      </div>
+    </li>
+  </ul>
+  
+  <p *ngIf="suppliers.length === 0" class="no-results-message">
+    No suppliers match your search criteria.
+  </p>
+</div>

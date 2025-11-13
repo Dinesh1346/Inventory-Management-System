@@ -1,0 +1,78 @@
+<div class="supplier-form-page">
+    <p *ngIf="message" class="message">{{ message }}</p>
+    <h1>{{ isEditing ? "Edit Supplier" : "Add Supplier" }}</h1>
+
+    <form #supplierForm="ngForm" (ngSubmit)="handleSubmit()" >
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                [(ngModel)]="formData.name"
+                required
+                placeholder="Enter supplier name"
+                #name="ngModel"
+            />
+            <div *ngIf="name.invalid && name.touched">
+                <small>Name is required.</small>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="address">Address</label>
+            <input
+                type="text"
+                id="address"
+                name="address"
+                [(ngModel)]="formData.address"
+                required
+                placeholder="Enter supplier address"
+                #address="ngModel"
+            />
+            <div *ngIf="address.invalid && address.touched">
+                <small>Address is required.</small>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input
+            type="text"
+            id="email"
+            name="email"
+            [(ngModel)]="formData.email"
+            required
+            pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+            placeholder="Enter supplier email"
+            #email="ngModel"
+            />
+            <div *ngIf="email.invalid && email.touched">
+                <small *ngIf="email.errors?.['required']">Email is required.</small>
+                <small *ngIf="email.errors?.['pattern']">Invalid email format.</small>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="mobileNumber">Mobile Number</label>
+            <input
+                type="text"
+                id="mobileNumber"
+                name="mobileNumber"
+                [(ngModel)]="formData.mobileNumber"
+                required
+                pattern="^[0-9]{10}$"
+                placeholder="Enter 10-digit mobile number"
+                #mobileNumber="ngModel"
+            />
+            <div *ngIf="mobileNumber.invalid && mobileNumber.touched">
+                <small *ngIf="mobileNumber.errors?.['required']">Mobile number is required.</small>
+                <small *ngIf="mobileNumber.errors?.['pattern']">Mobile number must be 10 digits.</small>
+            </div>
+        </div>
+
+        <button type="submit" [disabled]="supplierForm.invalid">
+            {{ isEditing ? "Edit Supplier" : "Add Supplier" }}
+        </button>
+    </form>
+</div>

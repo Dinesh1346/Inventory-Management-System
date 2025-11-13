@@ -1,0 +1,174 @@
+.product-page {
+    padding: 20px;
+    background: linear-gradient(100deg,  #dbe0e4,#5590ca);
+}
+
+.product-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.product-header h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #036578;
+}
+
+/* 🆕 New CSS for alignment of search and add button */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Spacing between search and add button */
+}
+
+/* 🆕 NEW CSS for Low Stock Filter Button */
+.low-stock-filter-btn {
+    padding: 13px 20px;
+    background-color: #dc3545; /* Red color for urgency */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.low-stock-filter-btn:hover {
+    background-color: #a5202e; /* Darker red on hover */
+}
+
+/* Style when the filter is active */
+.low-stock-filter-btn.active {
+    background-color: #a5202e;
+    border: 2px solid #fff;
+    box-shadow: 0 0 5px rgba(220, 53, 69, 0.8);
+}
+
+
+.search-container {
+    display: flex;
+    align-items: center;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    overflow: hidden; /* To contain border around input and button */
+}
+
+.search-input {
+    padding: 10px 15px;
+    border: none;
+    font-size: 1rem;
+    outline: none;
+    width: 250px; /* Adjust as needed */
+}
+
+.search-btn {
+    padding: 10px 15px;
+    background-color: #17a2b8;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.search-btn:hover {
+    background-color: #0d8b9f;
+}
+
+/* --- Existing CSS continues below --- */
+
+.add-product-btn {
+    padding: 13px 20px;
+    background-color: #17a2b8;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.add-product-btn:hover {
+    background-color: #2F4F4F;
+}
+
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.product-item {
+    background: linear-gradient(45deg, #b3c7db, #87edfa);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.product-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.product-info {
+    text-align: left;
+    flex-grow: 1;
+}
+
+.product-info .name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #01526d;
+    margin-bottom: 10px;
+    text-align: center;
+    font-family:'Times New Roman', Times, serif
+}
+
+.product-info .sku { /* Combined sku, price, quantity into a single selector */
+    color: #000000;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.product-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: auto;
+}
+
+/* ⚠️ FIX: Changed .edt-btn to .edit-btn */
+.edit-btn,
+.delete-btn {
+    padding: 8px 15px;
+    margin: 0 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.edit-btn {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.edit-btn:hover {
+    background-color: #2F4F4F;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #a5202e;
+}

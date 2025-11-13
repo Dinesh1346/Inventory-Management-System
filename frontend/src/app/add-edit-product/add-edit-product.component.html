@@ -1,0 +1,45 @@
+<div class="product-form-page">
+    <p *ngIf="message" class="message">{{message}}</p>
+    <h1>{{isEditing ? 'Edit Product' : 'Add Product'}}</h1>
+
+    <form #productForm="ngForm" (ngSubmit)="handleSubmit($event)">
+        
+        <div class="form-group">
+            <label for="name">Product Name</label>
+            <input type="text" id="name" [(ngModel)]="name" name="name" required #nameField="ngModel">
+            <div *ngIf="nameField.invalid && nameField.touched" class="error">Product name is required.</div>
+        </div>
+
+        <div class="form-group">
+            <label for="stockQuantity">Stock Quantity</label>
+            <input type="number" id="stockQuantity" [(ngModel)]="stockQuantity" name="stockQuantity" required min="1" #stockField="ngModel">
+            
+            <div *ngIf="stockField.invalid && stockField.touched" class="error">
+                <ng-container *ngIf="stockField.errors?.['required']">Stock quantity is required.</ng-container>
+                <ng-container *ngIf="stockField.errors?.['min']">Stock must be at least 1.</ng-container>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="price">Price</label>
+            <input type="number" id="price" [(ngModel)]="price" name="price" required min="1" #priceField="ngModel">
+            <div *ngIf="priceField.invalid && priceField.touched" class="error">
+                <ng-container *ngIf="priceField.errors?.['required']">Price is required.</ng-container>
+                <ng-container *ngIf="priceField.errors?.['min']">Price must be at least 1.</ng-container>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="categoryId">Category</label>
+            <select id="categoryId" [(ngModel)]="categoryId" name="categoryId" required #catField="ngModel">
+                <option [ngValue]="null" disabled>Select a category</option>
+                <option *ngFor="let category of categories" [ngValue]="category.id">{{ category.name }}</option>
+            </select>
+            <div *ngIf="catField.invalid && catField.touched" class="error">Category is required.</div>
+        </div>
+
+        <button type="submit" [disabled]="productForm.invalid">
+            {{isEditing ? 'Edit Product' : 'Add Product'}}
+        </button>
+    </form>
+</div>

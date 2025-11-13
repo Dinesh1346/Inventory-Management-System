@@ -1,0 +1,84 @@
+<div class="purchase-form-page">
+  <p *ngIf="message" class="message">{{ message }}</p>
+  <h1>Receive Inventory</h1>
+
+  <form #purchaseForm="ngForm" (ngSubmit)="handleSubmit()">
+
+    <div class="form-group">
+      <label for="productId">Select Product</label>
+      <select
+        name="productId"
+        class="form-control"
+        [(ngModel)]="productId"
+        required
+        #productField="ngModel"
+        id="productId"
+      >
+        <option [ngValue]="null" disabled>Select a product</option>
+        <option *ngFor="let product of products" [ngValue]="product.id">
+          {{ product.name }}
+        </option>
+      </select>
+      <div *ngIf="productField.invalid && productField.touched" class="error">
+        Product is required.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="supplierId">Select Supplier</label>
+      <select
+        name="supplierId"
+        class="form-control"
+        [(ngModel)]="supplierId"
+        required
+        #supplierField="ngModel"
+        id="supplierId"
+      >
+        <option [ngValue]="null" disabled>Select a Supplier</option>
+        <option *ngFor="let supplier of suppliers" [ngValue]="supplier.id">
+          {{ supplier.name }}
+        </option>
+      </select>
+      <div *ngIf="supplierField.invalid && supplierField.touched" class="error">
+        Supplier is required.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <input
+        type="text"
+        [(ngModel)]="description"
+        name="description"
+        required
+        #descField="ngModel"
+        class="form-control"
+        id="description"
+      />
+      <div *ngIf="descField.invalid && descField.touched" class="error">
+        Description is required.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="quantity">Quantity</label>
+      <input
+        type="number"
+        [(ngModel)]="quantity"
+        name="quantity"
+        required
+        min="1"
+        #qtyField="ngModel"
+        class="form-control"
+        id="quantity"
+      />
+      <div *ngIf="qtyField.invalid && qtyField.touched" class="error">
+        Quantity must be at least 1.
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" >
+      Purchase Product
+    </button>
+  </form>
+</div>
